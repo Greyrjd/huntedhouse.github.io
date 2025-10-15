@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Haunted House - Хэллоуин Вечеринка 8 ноября</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Creepster&family=Roboto:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@splidejs/splide@4.1.4/dist/css/splide.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/@splidejs/splide@4.1.4/dist/js/splide.min.js"></script>
+
+</head>
+<body>
+    <!-- Блок 1: Hero Section -->
+    <section id="hero">
+        <div class="hero-content">
+            <h1>HAUNTED HOUSE</h1>
+            <p class="subtitle">Хэллоуин-вечеринка, от которой стынет кровь</p>
+            <div class="date-time">
+                <span class="date">8 НОЯБРЯ</span>
+                <span class="time">19:00 - 01:00</span>
+            </div>
+            <a href="https://msk.kassir.ru/..." class="cta-button" target="_blank">КУПИТЬ БИЛЕТ</a>
+            <div class="address">
+                <p>📍 Самокатная ул., 4, стр. 11</p>
+                <p>🚇 Метро Курская (ДК Кристалл)</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Блок 3: Галерея с каруселью -->
+    
+    <!-- Блок 2: Призыв к действию -->
+    <section id="cta-section">
+        <div class="container">
+
+            <!-- Контент -->
+            <div class="cta-content">
+                <div class="cta-main">
+                    <h2 class="cta-title">Готовы к безумию?</h2>
+                    <p class="cta-subtitle">Не ждите повода</p>
+                    <p class="cta-text">Любой день может стать особенным с нашей тематической вечеринкой.</p>
+                </div>
+
+                <div class="cta-steps">
+                    <div class="cta-step">
+                        <div class="step-number">01</div>
+                        <h3>Сделайте шаг</h3>
+                        <p>К самому яркому событию в вашей жизни. Мы ждем вас!</p>
+                    </div>
+                    <div class="cta-step">
+                        <div class="step-number">02</div>
+                        <h3>Не бойтесь мечтать</h3>
+                        <p>Мы воплотим в жизнь самые смелые фантазии.</p>
+                    </div>
+                </div>
+
+                <div class="cta-action">
+                    <a href="https://msk.kassir.ru/..." class="cta-button-large" target="_blank">
+                        <span class="button-text">Стать частью безумия</span>
+                    </a>
+                    
+                </div>
+            </div>
+        </div>
+    </section>
+    <section id="gallery-section">
+  <h2 class="gallery-title">Фотогалерея</h2>
+
+  <div id="image-carousel" class="splide" aria-label="Фото с вечеринки">
+    <div class="splide__track">
+      <ul class="splide__list">
+        <li class="splide__slide">
+          <div class="slide-content">
+            <img src="hl.jfif" alt="Гости в костюмах на вечеринке">
+            <p class="slide-caption">Гости в костюмах — атмосфера настоящего Хэллоуина 🎃</p>
+          </div>
+        </li>
+        <li class="splide__slide">
+          <div class="slide-content">
+            <img src="hl.jfif" alt="Декорации Haunted House">
+            <p class="slide-caption">Декорации Haunted House — мрачные и завораживающие 🕸️</p>
+          </div>
+        </li>
+        <li class="splide__slide">
+          <div class="slide-content">
+            <img src="hl.jfif" alt="Танцпол и DJ">
+            <p class="slide-caption">Заряженный танцпол и лучший DJ Москвы 🔥</p>
+          </div>
+        </li>
+      </ul>
+    </div>
+  </div>
+</section>
+    
+  <script>
+  document.addEventListener('DOMContentLoaded', function () {
+    new Splide('#image-carousel', {
+      type: 'loop',
+      perPage: 1,
+      autoplay: true,
+      interval: 4000,
+      pauseOnHover: true,
+      arrows: true,
+      pagination: true,
+    }).mount();
+  });
+</script>
+</body>
+</html>
+            <!-- Индикаторы слайдов -->

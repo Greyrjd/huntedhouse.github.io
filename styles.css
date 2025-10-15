@@ -1,0 +1,925 @@
+/* CSS переменные для повторяющихся значений */
+:root {
+    --primary-color: #ff6b00;
+    --secondary-color: #ff0000;
+    --text-color: #fff;
+    --dark-bg: rgba(0, 0, 0, 0.8);
+    --blood-gradient: linear-gradient(to bottom, 
+        rgba(255, 0, 0, 0.9) 0%,
+        #cc0000 25%,
+        #ff0000 50%,
+        #b30000 75%,
+        rgba(139, 0, 0, 0.9) 100%);
+    --glow-shadow: 0 0 15px rgba(255, 107, 0, 0.4);
+}
+
+/* Reset и базовые стили */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Creepster', sans-serif;
+    background:  linear-gradient(rgba(0, 0, 0, 0.8), rgba(0, 0, 0, 0.9)), url("Halloween_1920x1080.jpg") no-repeat center center fixed;
+    background-size: cover;
+    color: var(--text-color);
+    overflow-x: hidden;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+/* Hero Section */
+#hero {
+    height: 100vh;
+    background: linear-gradient(rgba(0, 0, 0, 0.8), rgba(0, 0, 0, 0.9))
+                url('https://images.unsplash.com/photo-1508349937157-9f48c85c5b8a?ixlib=rb-4.0.3');
+    background-size: cover;
+    background-position: center;
+    /* background-attachment: fixed; */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 20px;
+    position: relative;
+    overflow: hidden;
+}
+
+.hero-content h1 {
+    font-family: 'Creepster', cursive;
+    font-size: 5rem;
+    color: #ff6b00;
+    text-shadow: 3px 3px 8px rgba(255, 0, 0, 0.5);
+    margin-bottom: 1rem;
+    letter-spacing: 3px;
+}
+
+.subtitle {
+    font-size: 1.5rem;
+    font-family: 'Creepster', cursive;
+    margin-bottom: 2rem;
+    color: #fff;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.8);
+    letter-spacing: 2px;
+}
+
+.date-time {
+    margin-bottom: 2rem;
+    font-size: 1.8rem;
+    font-family: 'Creepster', cursive;
+    letter-spacing: 2px;
+}
+
+.date {
+    color: #ff6b00;
+    margin-right: 2rem;
+    text-shadow: 2px 2px 4px rgba(255, 0, 0, 0.5);
+}
+
+.time {
+    color: #fff;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.8);
+}
+
+.cta-button {
+    display: inline-block;
+    padding: 15px 40px;
+    background: linear-gradient(45deg, #ff6b00, #ff0000);
+    color: white;
+    text-decoration: none;
+    font-size: 1.3rem;
+    font-family: 'Creepster', cursive;
+    border-radius: 50px;
+    border: 2px solid #fff;
+    transition: all 0.3s ease;
+    text-transform: uppercase;
+    letter-spacing: 3px;
+    box-shadow: 0 4px 15px rgba(255, 107, 0, 0.4);
+    position: relative;
+    z-index: 10;
+    margin-bottom: 2rem;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.8);
+}
+
+.cta-button:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 6px 20px rgba(255, 107, 0, 0.6);
+    background: linear-gradient(45deg, #ff0000, #ff6b00);
+}
+
+.address {
+    font-size: 1.2rem;
+    line-height: 1.6;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.8);
+    position: relative;
+    z-index: 10;
+    font-family: 'Creepster', cursive;
+    letter-spacing: 2px;
+}
+
+.address p {
+    margin-bottom: 0.5rem;
+    color: var(--text-color);
+}
+
+
+
+/* ================================
+   📸 БЛОК 3: ФОТОГАЛЕРЕЯ
+   ================================ */
+#gallery-section {
+  margin: 100px auto;
+  max-width: 1000px;
+  text-align: center;
+  padding: 60px 20px;
+  position: relative;
+  background: linear-gradient(135deg, #1a0a0a 0%, #2a0a0a 50%, #1a0000 100%);
+  border-radius: 25px;
+  box-shadow: 0 0 40px rgba(255, 107, 0, 0.3);
+  overflow: hidden;
+  z-index: 5;
+}
+
+/* Заголовок галереи */
+.gallery-title {
+  font-family: 'Creepster', cursive;
+  font-size: 3.5rem;
+  color: #ff6b00;
+  text-shadow: 0 0 20px rgba(255, 107, 0, 0.6),
+               0 0 40px rgba(255, 0, 0, 0.3);
+  margin-bottom: 40px;
+  letter-spacing: 2px;
+  animation: flicker-title 3s infinite ease-in-out;
+}
+
+@keyframes flicker-title {
+  0%, 100% { opacity: 1; text-shadow: 0 0 20px rgba(255, 107, 0, 0.6); }
+  50% { opacity: 0.9; text-shadow: 0 0 40px rgba(255, 0, 0, 0.5), 0 0 60px rgba(255, 107, 0, 0.3); }
+}
+
+/* Контейнер слайдов */
+.splide {
+  border-radius: 20px;
+  overflow: hidden;
+  box-shadow: 0 0 30px rgba(255, 107, 0, 0.3);
+}
+
+/* Содержимое каждого слайда */
+.slide-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background: #000;
+  padding-bottom: 25px;
+}
+
+.slide-content img {
+  max-width: 100%;
+  max-height: 500px;
+  width: auto;
+  height: auto;
+  object-fit: cover;
+  border-radius: 20px 20px 0 0;
+  transition: transform 0.6s ease, box-shadow 0.4s ease;
+  box-shadow: 0 0 15px rgba(255, 0, 0, 0.4);
+}
+
+.slide-content img:hover {
+  transform: scale(1.05);
+  box-shadow: 0 0 25px rgba(255, 107, 0, 0.6);
+}
+
+/* Подпись под фото */
+.slide-caption {
+  color: #fff;
+  font-size: 1.15rem;
+  line-height: 1.5;
+  margin-top: 15px;
+  max-width: 85%;
+  opacity: 0.9;
+  text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.7);
+}
+
+/* Стрелки навигации */
+.splide__arrow {
+  background: rgba(255, 107, 0, 0.7);
+  border: none;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  transition: all 0.3s ease;
+  box-shadow: 0 0 15px rgba(255, 107, 0, 0.3);
+}
+
+.splide__arrow:hover {
+  background: rgba(255, 0, 0, 0.85);
+  transform: scale(1.15);
+  box-shadow: 0 0 25px rgba(255, 0, 0, 0.5);
+}
+
+/* Индикаторы (точки под слайдами) */
+.splide__pagination__page {
+  background: rgba(255, 107, 0, 0.4);
+  transition: all 0.3s ease;
+}
+
+.splide__pagination__page.is-active {
+  background: #ff6b00;
+  transform: scale(1.3);
+  box-shadow: 0 0 8px rgba(255, 107, 0, 0.8);
+}
+
+/* Адаптивность */
+@media (max-width: 1024px) {
+  #gallery-section {
+    max-width: 90%;
+    padding: 50px 15px;
+  }
+
+  .gallery-title {
+    font-size: 3rem;
+  }
+
+  .slide-content img {
+    max-height: 420px;
+  }
+}
+
+@media (max-width: 768px) {
+  .gallery-title {
+    font-size: 2.5rem;
+  }
+
+  .slide-content img {
+    max-height: 320px;
+  }
+
+  .slide-caption {
+    font-size: 1rem;
+    max-width: 90%;
+  }
+}
+
+@media (max-width: 480px) {
+  #gallery-section {
+    padding: 40px 10px;
+  }
+
+  .gallery-title {
+    font-size: 2rem;
+  }
+
+  .slide-content img {
+    max-height: 250px;
+  }
+
+  .slide-caption {
+    font-size: 0.95rem;
+  }
+}
+
+
+/* Дополнительные эффекты для текста */
+.hero-content h1 {
+    position: relative;
+}
+
+.hero-content h1::after {
+    content: '';
+    position: absolute;
+    bottom: -10px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 100px;
+    height: 3px;
+    background: linear-gradient(90deg, transparent, #ff6b00, transparent);
+}
+
+/* Блок 2: Призыв к действию */
+#cta-section {
+    padding: 100px 0;
+    background: url("blood.png") no-repeat center center;
+    opacity: 0.9;
+    height: 100%;
+    position: relative;
+    overflow: hidden;
+}
+
+#cta-section::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: 
+        radial-gradient(circle at 20% 30%, rgba(255, 107, 0, 0.1) 0%, transparent 50%),
+        radial-gradient(circle at 80% 70%, rgba(255, 0, 0, 0.1) 0%, transparent 50%);
+    animation: background-pulse 8s ease-in-out infinite;
+}
+
+
+
+@keyframes background-pulse {
+    0%, 100% { opacity: 0.5; }
+    50% { opacity: 0.8; }
+}
+
+.cta-content {
+    max-width: 800px;
+    font-family: 'Creepster', sans-serif;
+    margin: 0 auto;
+    text-align: center;
+    position: relative;
+    z-index: 2;
+}
+
+/* Основной заголовок */
+.cta-main {
+    margin-bottom: 60px;
+}
+
+.cta-title {
+    font-family: 'Creepster', cursive;
+    font-size: 4rem;
+    color: #ff6b00;
+    margin-bottom: 20px;;
+    text-shadow: 3px 3px 8px rgba(255, 0, 0, 0.5);
+    letter-spacing: 3px;
+}
+
+.cta-subtitle {
+    font-size: 1.8rem;
+    color: #fff;
+    margin-bottom: 15px;
+    font-family: 'Creepster', cursive;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.8);
+    letter-spacing: 2px;
+}
+
+.cta-text {
+    font-size: 1.3rem;
+    color: #ccc;
+    line-height: 1.6;
+    max-width: 500px;
+    margin: 0 auto;
+    font-family: 'Creepster', cursive;
+    letter-spacing: 2px;
+    text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.8);
+}
+
+/* Шаги */
+.cta-steps {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 40px;
+    margin-bottom: 50px;
+}
+
+.cta-step {
+    background: rgba(255, 107, 0, 0.05);
+    padding: 40px 30px;
+    border-radius: 20px;
+    border: 1px solid rgba(255, 107, 0, 0.2);
+    position: relative;
+    overflow: hidden;
+    transition: all 0.4s ease;
+}
+
+.cta-step {
+    background: rgba(255, 107, 0, 0.05);
+}
+
+.cta-step:hover {
+    transform: translateY(-10px);
+    border-color: #ff6b00;
+    box-shadow: 0 15px 40px rgba(255, 107, 0, 0.2);
+}
+
+.step-number {
+    font-family: 'Creepster', cursive;
+    font-size: 3rem;
+    color: rgba(255, 107, 0, 0.3);
+    margin-bottom: 15px;
+    line-height: 1;
+}
+
+.cta-step h3 {
+    font-size: 1.8rem;
+    color: #ff6b00;
+    margin-bottom: 15px;
+    font-family: 'Creepster', cursive;
+    letter-spacing: 2px;
+    text-shadow: 2px 2px 4px rgba(255, 0, 0, 0.5);
+}
+
+.cta-step p {
+    color: #ccc;
+    line-height: 1.6;
+    font-size: 1.1rem;
+    margin: 0;
+    font-family: 'Creepster', cursive;
+    letter-spacing: 2px;
+    text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.8);
+}
+
+/* Кнопка действия */
+.cta-action {
+    margin-top: 40px;
+}
+
+.cta-button-large {
+    display: inline-flex;
+    align-items: center;
+    gap: 15px;
+    padding: 20px 50px;
+    background: linear-gradient(45deg, #ff6b00, #ff0000);
+    color: white;
+    text-decoration: none;
+    font-size: 1.4rem;
+    font-weight: bold;
+    border-radius: 50px;
+    border: 2px solid #fff;
+    transition: all 0.4s ease;
+    position: relative;
+    overflow: hidden;
+    margin-bottom: 20px;
+}
+
+.cta-button-large {
+    background: linear-gradient(45deg, #ff6b00, #ff0000);
+    font-family: 'Creepster', cursive;
+    letter-spacing: 3px;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.8);
+}
+
+.cta-button-large:hover {
+    transform: translateY(-5px) scale(1.05);
+    box-shadow: 0 10px 30px rgba(255, 107, 0, 0.4);
+    background: linear-gradient(45deg, #ff0000, #ff6b00);
+}
+
+.button-text {
+    position: relative;
+    z-index: 2;
+}
+
+.button-arrow {
+    font-size: 1.6rem;
+    transition: transform 0.3s ease;
+    font-family: 'Creepster', cursive;
+}
+
+.cta-button-large:hover .button-arrow {
+    transform: translateX(5px);
+}
+
+.cta-note {
+    color: #999;
+    font-size: 1rem;
+    font-family: 'Creepster', cursive;
+    letter-spacing: 2px;
+    text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.8);
+}
+
+/* Декоративные элементы */
+.cta-decoration {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 1;
+}
+
+.decoration-item {
+    position: absolute;
+    font-size: 2rem;
+    opacity: 0.3;
+}
+
+.deco-1 {
+    top: 20%;
+    left: 10%;
+}
+
+.deco-2 {
+    top: 60%;
+    left: 5%;
+}
+
+.deco-3 {
+    top: 30%;
+    right: 8%;
+}
+
+.deco-4 {
+    top: 70%;
+    right: 12%;
+}
+
+/* Адаптивность */
+@media (max-width: 768px) {
+    #cta-section {
+        padding: 80px 0;
+    }
+    
+    .cta-title {
+        font-size: 3rem;
+    }
+    
+    .cta-subtitle {
+        font-size: 1.5rem;
+    }
+    
+    .cta-text {
+        font-size: 1.1rem;
+    }
+    
+    .cta-steps {
+        grid-template-columns: 1fr;
+        gap: 30px;
+    }
+    
+    .cta-step {
+        padding: 30px 20px;
+    }
+    
+    .step-number {
+        font-size: 2.5rem;
+    }
+    
+    .cta-step h3 {
+        font-size: 1.5rem;
+    }
+    
+    .cta-button-large {
+        padding: 18px 40px;
+        font-size: 1.2rem;
+    }
+    
+    .decoration-item {
+        font-size: 1.5rem;
+    }
+    
+    /* Уменьшаем количество потоков крови на мобильных */
+    .blood-drip-3, .blood-drip-5, .blood-drip-7, .blood-drip-9 {
+        display: none;
+    }
+    
+    .splatter-3, .splatter-5, .splatter-7, .splatter-9 {
+        display: none;
+    }
+}
+
+@media (max-width: 480px) {
+    .cta-title {
+        font-size: 2.5rem;
+    }
+    
+    .cta-subtitle {
+        font-size: 1.3rem;
+    }
+    
+    .cta-text {
+        font-size: 1rem;
+    }
+    
+    .cta-step {
+        padding: 25px 15px;
+    }
+    
+    .cta-button-large {
+        padding: 15px 30px;
+        font-size: 1.1rem;
+        flex-direction: column;
+        gap: 10px;
+    }
+    
+    .decoration-item {
+        display: none;
+    }
+    
+    /* Еще меньше потоков крови на маленьких экранах */
+    .blood-drip-2, .blood-drip-4, .blood-drip-6, .blood-drip-8, .blood-drip-10 {
+        display: none;
+    }
+    
+    .splatter-2, .splatter-4, .splatter-6, .splatter-8, .splatter-10 {
+        display: none;
+    }
+}
+
+/* Адаптивность */
+@media (max-width: 768px) {
+    #cta-section {
+        padding: 80px 0;
+    }
+    
+    .cta-title {
+        font-size: 3rem;
+    }
+    
+    .cta-subtitle {
+        font-size: 1.5rem;
+    }
+    
+    .cta-text {
+        font-size: 1.1rem;
+    }
+    
+    .cta-steps {
+        grid-template-columns: 1fr;
+        gap: 30px;
+    }
+    
+    .cta-step {
+        padding: 30px 20px;
+    }
+    
+    .step-number {
+        font-size: 2.5rem;
+    }
+    
+    .cta-step h3 {
+        font-size: 1.5rem;
+    }
+    
+    .cta-button-large {
+        padding: 18px 40px;
+        font-size: 1.2rem;
+    }
+    
+    .decoration-item {
+        font-size: 1.5rem;
+    }
+    
+    /* Уменьшаем количество потоков крови на мобильных */
+    .blood-drip-3, .blood-drip-5, .blood-drip-7, .blood-drip-9 {
+        display: none;
+    }
+}
+
+@media (max-width: 480px) {
+    .cta-title {
+        font-size: 2.5rem;
+    }
+    
+    .cta-subtitle {
+        font-size: 1.3rem;
+    }
+    
+    .cta-text {
+        font-size: 1rem;
+    }
+    
+    .cta-step {
+        padding: 25px 15px;
+    }
+    
+    .cta-button-large {
+        padding: 15px 30px;
+        font-size: 1.1rem;
+        flex-direction: column;
+        gap: 10px;
+    }
+    
+    .decoration-item {
+        display: none;
+    }
+    
+    /* Еще меньше потоков крови на маленьких экранах */
+    .blood-drip-2, .blood-drip-4, .blood-drip-6, .blood-drip-8, .blood-drip-10 {
+        display: none;
+    }
+}
+
+/* Адаптивность */
+@media (max-width: 768px) {
+    #cta-section {
+        padding: 80px 0;
+    }
+    
+    .cta-title {
+        font-size: 3rem;
+    }
+    
+    .cta-subtitle {
+        font-size: 1.5rem;
+    }
+    
+    .cta-text {
+        font-size: 1.1rem;
+    }
+    
+    .cta-steps {
+        grid-template-columns: 1fr;
+        gap: 30px;
+    }
+    
+    .cta-step {
+        padding: 30px 20px;
+    }
+    
+    .step-number {
+        font-size: 2.5rem;
+    }
+    
+    .cta-step h3 {
+        font-size: 1.5rem;
+    }
+    
+    .cta-button-large {
+        padding: 18px 40px;
+        font-size: 1.2rem;
+    }
+    
+    .decoration-item {
+        font-size: 1.5rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .cta-title {
+        font-size: 2.5rem;
+    }
+    
+    .cta-subtitle {
+        font-size: 1.3rem;
+    }
+    
+    .cta-text {
+        font-size: 1rem;
+    }
+    
+    .cta-step {
+        padding: 25px 15px;
+    }
+    
+    .cta-button-large {
+        padding: 15px 30px;
+        font-size: 1.1rem;
+        flex-direction: column;
+        gap: 10px;
+    }
+    
+    .decoration-item {
+        display: none;
+    }
+}
+
+/* Адаптивность */
+@media (max-width: 1024px) {
+    .feature-card.large {
+        grid-template-columns: 1fr;
+        gap: 30px;
+    }
+    
+    .features-grid {
+        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    }
+}
+
+@media (max-width: 768px) {
+    #about {
+        padding: 80px 0;
+    }
+    
+    .section-title {
+        font-size: 2.5rem;
+    }
+    
+    .section-subtitle {
+        font-size: 1.1rem;
+    }
+    
+    .features-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .additional-info {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+    
+    .feature-card.large {
+        padding: 30px 20px;
+    }
+    
+    .feature-content h3 {
+        font-size: 1.7rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .section-title {
+        font-size: 2rem;
+    }
+    
+    .feature-details {
+        flex-direction: column;
+        gap: 10px;
+    }
+    
+    .feature-content .feature-icon {
+        font-size: 3rem;
+    }
+    
+    .bat {
+        display: none;
+    }
+}
+
+/* Адаптивность */
+@media (max-width: 1024px) {
+    .web-top-left { width: 100px; height: 100px; }
+    .web-top-right { width: 70px; height: 70px; }
+    .web-bottom-left { width: 80px; height: 80px; }
+    .web-bottom-right { width: 120px; height: 120px; }
+    
+    .features-grid {
+        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+        gap: 30px;
+    }
+}
+
+@media (max-width: 768px) {
+    .hero-content h1 {
+        font-size: 3rem;
+    }
+    
+    .subtitle {
+        font-size: 1.2rem;
+    }
+    
+    .date-time {
+        font-size: 1.4rem;
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+    }
+    
+    .date {
+        margin-right: 0;
+    }
+    
+    .cta-button {
+        padding: 12px 30px;
+        font-size: 1.1rem;
+    }
+    
+    .address {
+        font-size: 1rem;
+    }
+    
+    #about h2 {
+        font-size: 2.5rem;
+    }
+    
+    .features-grid {
+        grid-template-columns: 1fr;
+        gap: 25px;
+    }
+    
+    .feature-item {
+        padding: 30px 20px;
+    }
+}
+
+@media (max-width: 480px) {
+    .hero-content h1 {
+        font-size: 2.5rem;
+    }
+    
+    .subtitle {
+        font-size: 1rem;
+    }
+    
+    .date-time {
+        font-size: 1.2rem;
+    }
+    
+    #about {
+        padding: 60px 0;
+    }
+    
+    #about h2 {
+        font-size: 2rem;
+    }
+    
+    .feature-icon {
+        font-size: 2.5rem;
+    }
+    
+    .feature-item h3 {
+        font-size: 1.3rem;
+    }
+}
